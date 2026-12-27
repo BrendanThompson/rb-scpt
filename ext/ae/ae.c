@@ -105,6 +105,15 @@ rbAE_freeAEDesc(struct rbAE_AEDescWrapper *p)
   free(p);
 }
 
+static const rb_data_type_t ae_desc_wrapper_type = {
+  // Note that unspecified fields are 0-filled by default.
+  .wrap_struct_name = "ae_desc_wrapper",
+  .function = {
+    .dfree = (RUBY_DATA_FUNC)&rbAE_freeAEDesc,
+    // TODO: .dsize?
+  },
+};
+
 static VALUE
 rbAE_wrapAEDesc(const AEDesc *desc)
 {
@@ -113,7 +122,7 @@ rbAE_wrapAEDesc(const AEDesc *desc)
   // Found out how to wrap AEDescs so Ruby wouldn't crash by reading RubyAEOSA's aedesc.c
   wrapper = malloc(sizeof(struct rbAE_AEDescWrapper));
   wrapper->desc = *desc;
-  return Data_Wrap_Struct(cAEDesc, 0, rbAE_freeAEDesc, wrapper);
+  return TypedData_Wrap_Struct(cAEDesc, &ae_desc_wrapper_type, wrapper);
 }
 
 /*******/
@@ -126,6 +135,15 @@ rbAE_freeBorrowedAEDesc(struct rbAE_AEDescWrapper *p)
   free(p);
 }
 
+static const rb_data_type_t borrowed_ae_desc_wrapper_type = {
+  // Note that unspecified fields are 0-filled by default.
+  .wrap_struct_name = "borrowed_ae_desc_wrapper",
+  .function = {
+    .dfree = (RUBY_DATA_FUNC)&rbAE_freeBorrowedAEDesc,
+    // TODO: .dsize?
+  },
+};
+
 static VALUE
 rbAE_wrapBorrowedAEDesc(const AEDesc *desc)
 {
@@ -133,7 +151,7 @@ rbAE_wrapBorrowedAEDesc(const AEDesc *desc)
 
   wrapper = malloc(sizeof(struct rbAE_AEDescWrapper));
   wrapper->desc = *desc;
-  return Data_Wrap_Struct(cAEDesc, 0, rbAE_freeBorrowedAEDesc, wrapper);
+  return TypedData_Wrap_Struct(cAEDesc, &borrowed_ae_desc_wrapper_type, wrapper);
 }
 
 /**********************************************************************/
