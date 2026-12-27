@@ -10,9 +10,8 @@ task :clean do
   rm_f Dir["**/*~", "*.gem", "**/*.bundle"]
 end
 
-desc "build the project"
-task :build do
-  sh "make"
+task :realclean => :clean do
+  rm_rf Dir["tmp"]
 end
 
 desc "build the gem"
