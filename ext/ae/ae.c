@@ -175,7 +175,7 @@ rbAE_AEDesc_newAppleEvent(VALUE class, VALUE eventClassValue, VALUE eventIDValue
   AEEventID theAEEventID = rbStringToDescType(eventIDValue);
   AEAddressDesc target = AEDESC_OF(targetValue);
   AEReturnID returnID = NUM2INT(returnIDValue);
-  AETransactionID transactionID = NUM2LONG(transactionIDValue);
+  AETransactionID transactionID = NUM2INT(transactionIDValue);
   AppleEvent result;
 
   err = AECreateAppleEvent(theAEEventClass,
@@ -238,7 +238,7 @@ rbAE_AEDesc_inspect(VALUE self)
                     1,
                     rb_ary_new3(2,
                                 rb_funcall(type, rb_intern("inspect"), 0),
-                                INT2NUM(dataSize)
+                                LONG2NUM(dataSize)
                                 )
                     );
 }
@@ -318,7 +318,7 @@ rbAE_AEDesc_length(VALUE self)
 
   err = AECountItems(&(AEDESC_OF(self)), &length);
   if (err != noErr) rbAE_raiseMacOSError("Can't get length of AEDesc.", err);
-  return INT2NUM(length);
+  return LONG2NUM(length);
 }
 
 
