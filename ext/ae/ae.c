@@ -48,6 +48,7 @@ AECoercionHandlerUPP upp_GenericCoercionHandler;
  * nobody else needs to raise MacOSErrors - just a bit irritating.)
  */
 
+RBIMPL_ATTR_NORETURN()
 static void
 rbAE_raiseMacOSError(const char *description, OSErr number)
 {
